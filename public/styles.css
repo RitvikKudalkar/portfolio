@@ -257,6 +257,15 @@ ol, ul { list-style: none; }
 .xp__type { color: var(--accent); }
 
 /* work list */
+.work__intro {
+  max-width: 30ch;
+  margin-bottom: calc(var(--lh) * 3);
+  font-weight: 500;
+  font-size: clamp(24px, 2.8vw, 42px);
+  line-height: 1.1; letter-spacing: -.035em;
+  color: var(--ink-strong);
+}
+.work__intro .c-dim { color: var(--dim); }
 .work { border-top: 1px solid var(--line); }
 .work__item { border-bottom: 1px solid var(--line); }
 .work__link {

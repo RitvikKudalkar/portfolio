@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ritvik-kudalkar",
+  "compatibility_date": "2026-12-14",
+  // Static site: no Worker script, just serve the files in public/
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

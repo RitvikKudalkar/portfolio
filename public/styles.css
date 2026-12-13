@@ -162,7 +162,7 @@ ol, ul { list-style: none; }
 }
 .hero__meta {
   grid-column: 1; grid-row: 2; margin-top: calc(var(--lh) * 1.5);
-  max-width: 46ch;
+  max-width: 60ch;
 }
 .hero__meta, .hero__intro, .hero__scroll { background: var(--bg); justify-self: start; }
 .hero__name {
@@ -215,6 +215,46 @@ ol, ul { list-style: none; }
   margin-top: calc(var(--lh) * 3);
   display: grid; grid-template-columns: repeat(2, minmax(0, 34ch)); gap: var(--lh) calc(var(--lh) * 3);
 }
+
+/* experience: a git log */
+.xp__head { margin-bottom: calc(var(--lh) * 2); }
+.xp__role {
+  font-weight: 600;
+  font-size: clamp(36px, 6.4vw, 104px);
+  line-height: 1; letter-spacing: -.055em;
+  color: var(--ink-strong);
+}
+.xp__at { color: var(--dim); font-weight: 500; }
+.xp__meta { margin-top: var(--lh); }
+.xp__branch {
+  color: var(--accent-ink); background: var(--accent);
+  padding: 1px 6px; margin-right: 4px;
+}
+.xp__cmd { margin-bottom: calc(var(--lh) / 2); }
+.xp__log { position: relative; border-top: 1px solid var(--line); }
+.xp__commit {
+  position: relative;
+  display: grid; grid-template-columns: 10ch 1fr; column-gap: calc(var(--lh) * 1.5);
+  padding: calc(var(--lh) / 2) 0 calc(var(--lh) / 2) calc(var(--lh) * 1.5);
+  border-bottom: 1px dashed var(--line);
+  transition: background-color .25s;
+}
+/* graph line + node, like git log --graph */
+.xp__commit::before {
+  content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: var(--line);
+}
+.xp__commit::after {
+  content: ""; position: absolute; left: 1px; top: calc(var(--lh) / 2 + 6px);
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--dim);
+  transition: background-color .25s, border-color .25s;
+}
+.xp__commit:first-child::after { background: var(--accent); border-color: var(--accent); }
+.xp__commit:hover { background: var(--hl); }
+.xp__commit:hover::after { border-color: var(--accent); }
+.xp__hash { color: var(--dim); }
+.xp__msg { color: var(--ink-strong); }
+.xp__type { color: var(--accent); }
 
 /* work list */
 .work { border-top: 1px solid var(--line); }
@@ -320,6 +360,7 @@ ol, ul { list-style: none; }
   .hero__scroll { margin-top: var(--lh); }
   .hero__name span:first-child { margin-right: 0; align-self: flex-start; }
   .about__cols { grid-template-columns: 1fr; }
+  .xp__commit { grid-template-columns: 1fr; }
   .contact__mail { font-size: 10vw; }
   .work__link { grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; row-gap: calc(var(--lh) / 2); }
   .work__idx { grid-row: 1; grid-column: 1; }
